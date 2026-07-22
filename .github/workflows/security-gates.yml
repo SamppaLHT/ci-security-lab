@@ -22,13 +22,14 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: gitleaks.toml
 
       - name: Scan vulnerabilities, misconfigurations and licenses
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
         with:
           scan-type: fs
           scan-ref: .
-          scanners: vuln, misconfig,license
+          scanners: vuln,misconfig,license
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: false
@@ -38,9 +39,6 @@ jobs:
     name: Dependency and license review
     if: github.even_name == 'pull_request'
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
 
     steps:
       - name: Check out repository
