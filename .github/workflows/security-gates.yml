@@ -36,8 +36,10 @@ jobs:
 
   dependency-review:
     name: Dependency and license review
-    if: github.even_name == 'pull_request'
+    if: ${{ github.even_name == 'pull_request' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Check out repository
