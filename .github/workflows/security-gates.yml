@@ -28,7 +28,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
-          scanners: vuln, misconfig,license
+          scanners: vuln,misconfig,license
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: false
